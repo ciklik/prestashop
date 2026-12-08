@@ -96,7 +96,7 @@ class Installer
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_PRODUCT_NAME_SUFFIXES, json_encode([]))
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_WEBSERVICE_ID, '0')
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_DEBUG_LOGS_ENABLED, '0')
-            && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_ENABLE_ORDER_THREAD, '1')
+            && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_ENABLE_ORDER_THREAD, '0')
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_ORDER_THREAD_STATUS, 'open')
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_FREQUENCY_PRICE_BASE, 'gross')
             && (bool) \Configuration::updateGlobalValue(\Ciklik::CONFIG_ENABLE_CREATION_ORDER_STATE, '0')
