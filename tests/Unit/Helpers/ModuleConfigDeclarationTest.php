@@ -24,6 +24,7 @@ class ModuleConfigDeclarationTest extends TestCase
     protected function setUp(): void
     {
         \Configuration::resetMocks();
+        \Db::resetMocks();
         \Shop::$featureActive = false;
     }
 
@@ -73,7 +74,8 @@ class ModuleConfigDeclarationTest extends TestCase
             ['v', 'frequency_mode', 'enable_upsell', 'enable_change_interval', 'allow_change_next_billing',
                 'enable_skip_next_delivery', 'enable_engagement', 'fallback_to_default_attribute',
                 'delegate_options_display', 'enable_subscription_consent', 'cart_footer_enabled', 'debug_logs_enabled',
-                'engagement_interval_count', 'ps_version', 'php_version', 'multishop', 'webservice_combinations'],
+                'engagement_interval_count', 'ps_version', 'php_version', 'multishop', 'webservice_combinations',
+                'carriers'],
             array_keys(json_decode($json, true))
         );
     }
@@ -89,5 +91,31 @@ class ModuleConfigDeclarationTest extends TestCase
         $this->assertArrayNotHasKey('frequency_price_base', $config);
         $this->assertArrayNotHasKey('engagement_interval', $config);
         $this->assertSame(365, $config['engagement_interval_count']);
+    }
+
+    public function testActiveCarriersAreDeclaredWithTheirModule()
+    {
+        \Db::setMockExecuteS([
+            ['id_reference' => '8', 'name' => 'Express point relais (Chronopost)', 'external_module_name' => 'laposteproexpeditions'],
+            ['id_reference' => '10', 'name' => 'colissimo', 'external_module_name' => ''],
+        ]);
+
+        $config = ModuleConfigDeclaration::build(false);
+
+        $this->assertSame([
+            ['id_reference' => 8, 'name' => 'Express point relais (Chronopost)', 'module' => 'laposteproexpeditions'],
+            ['id_reference' => 10, 'name' => 'colissimo', 'module' => ''],
+        ], $config['carriers']);
+    }
+
+    public function testThirtyLongCarrierNamesStayUnderTheSizeAcceptedByCiklik()
+    {
+        \Db::setMockExecuteS(array_fill(0, ModuleConfigDeclaration::CARRIERS_LIMIT, [
+            'id_reference' => '123456', 'name' => str_repeat('é', 200), 'external_module_name' => str_repeat('m', 200),
+        ]));
+
+        $json = ModuleConfigDeclaration::metadata(true)[ModuleConfigDeclaration::META_KEY];
+
+        $this->assertLessThan(5000, mb_strlen($json));
     }
 }
