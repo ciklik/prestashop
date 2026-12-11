@@ -17,7 +17,7 @@ if (!defined('_PS_VERSION_')) {
  *
  * Liste fermée de réglages non sensibles : jamais de jeton, de clé ou d'identifiant du webservice, d'adresse, de texte
  * libre (messages du panier), ni d'identifiant de groupe de clients ou d'état de commande. Envoyée en chaîne JSON d'un
- * objet plat, avec le numéro de schéma v.
+ * objet plat, avec le numéro de schéma v, et la liste des transporteurs actifs.
  */
 class ModuleConfigDeclaration
 {
@@ -44,6 +44,10 @@ class ModuleConfigDeclaration
 
     const ENGAGEMENT_INTERVALS = ['day', 'week', 'month'];
 
+    // Transporteurs déclarés au plus, noms coupés : la déclaration reste sous les 5000 caractères acceptés par Ciklik
+    const CARRIERS_LIMIT = 30;
+    const CARRIER_NAME_LENGTH = 40;
+
     /**
      * @param bool $webserviceCombinations la clé webservice du module a le droit de lire les déclinaisons
      *
@@ -51,7 +55,7 @@ class ModuleConfigDeclaration
      */
     public static function metadata($webserviceCombinations)
     {
-        return [self::META_KEY => json_encode(self::build($webserviceCombinations))];
+        return [self::META_KEY => json_encode(self::build($webserviceCombinations), JSON_UNESCAPED_UNICODE)];
     }
 
     /**
@@ -82,7 +86,33 @@ class ModuleConfigDeclaration
         $config['php_version'] = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
         $config['multishop'] = (bool) \Shop::isFeatureActive();
         $config['webservice_combinations'] = (bool) $webserviceCombinations;
+        $config['carriers'] = self::activeCarriers();
 
         return $config;
+    }
+
+    /**
+     * Transporteurs actifs : référence, nom et module qui les gère, pour que le support sache quel module livre
+     * sans rien lire de la configuration de ce module.
+     *
+     * @return array
+     */
+    private static function activeCarriers()
+    {
+        $rows = \Db::getInstance()->executeS(
+            'SELECT `id_reference`, `name`, `external_module_name` FROM `' . _DB_PREFIX_ . 'carrier`'
+            . ' WHERE `deleted` = 0 AND `active` = 1 ORDER BY `id_reference` LIMIT ' . self::CARRIERS_LIMIT
+        );
+
+        $carriers = [];
+        foreach (is_array($rows) ? $rows : [] as $row) {
+            $carriers[] = [
+                'id_reference' => (int) $row['id_reference'],
+                'name' => mb_substr((string) $row['name'], 0, self::CARRIER_NAME_LENGTH),
+                'module' => mb_substr((string) $row['external_module_name'], 0, self::CARRIER_NAME_LENGTH),
+            ];
+        }
+
+        return $carriers;
     }
 }
