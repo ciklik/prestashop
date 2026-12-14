@@ -1,5 +1,13 @@
 # Guide de mise à jour — module Ciklik
 
+## 1.30.0 : transporteurs déclarés à Ciklik, fils de message à l'installation
+
+- Rien à faire. À chaque enregistrement de la configuration, le module déclare aussi à Ciklik les transporteurs actifs
+  (référence, nom et module qui les gère), pour que le support sache quel module livre.
+- Nouvelle installation seulement : la création de fils de message client est désactivée par défaut. Une boutique
+  déjà installée garde son réglage.
+- Comprend la correction de la 1.29.1 (produit offert par une règle panier).
+
 ## 1.29.1 : produit offert par une règle panier
 
 - Rien à faire : un produit ajouté par une règle panier (produit offert) ne reçoit plus la fréquence de l'abonnement
