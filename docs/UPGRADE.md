@@ -1,5 +1,11 @@
 # Guide de mise à jour — module Ciklik
 
+## 1.29.1 : produit offert par une règle panier
+
+- Rien à faire : un produit ajouté par une règle panier (produit offert) ne reçoit plus la fréquence de l'abonnement
+  choisie sur la fiche du produit acheté. Il reste un achat unique et n'est plus transmis à Ciklik comme produit de
+  l'abonnement.
+
 ## 1.29.0 : recherche de points relais Chronopost, changement de fréquence en back-office, configuration déclarée
 
 ### Recherche de points relais Chronopost
