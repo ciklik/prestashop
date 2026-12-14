@@ -18,6 +18,7 @@ use PrestaShop\Module\Ciklik\Data\OrderData;
 use PrestaShop\Module\Ciklik\Data\PaymentMethodData;
 use PrestaShop\Module\Ciklik\Data\PendingPaymentData;
 use PrestaShop\Module\Ciklik\Data\ShopData;
+use PrestaShop\Module\Ciklik\Helpers\CartFrequencyTarget;
 use PrestaShop\Module\Ciklik\Helpers\PriceHelper;
 use PrestaShop\Module\Ciklik\Helpers\ProductPriceResolver;
 use PrestaShop\Module\Ciklik\Helpers\SubscriptionHelper;
@@ -45,7 +46,7 @@ class Ciklik extends PaymentModule
 {
     use Account;
 
-    const VERSION = '1.29.0';
+    const VERSION = '1.29.1';
     const CONFIG_API_TOKEN = 'CIKLIK_API_TOKEN';
     const CONFIG_MODE = 'CIKLIK_MODE';
     const CONFIG_HOST = 'CIKLIK_HOST';
@@ -119,7 +120,7 @@ class Ciklik extends PaymentModule
         // Doit rester un littéral : le validateur PrestaShop Addons lit ce champ
         // par regex et refuse toute expression non-littérale (self::VERSION, etc.).
         // À garder synchronisé avec la constante VERSION ci-dessus.
-        $this->version = '1.29.0';
+        $this->version = '1.29.1';
         $this->author = 'Ciklik';
         $this->currencies = true;
         $this->currencies_mode = 'checkbox';
@@ -1410,6 +1411,13 @@ class Ciklik extends PaymentModule
         $idProduct = (int) $params['product']->id;
         $idProductAttribute = (int) $params['id_product_attribute'];
         $cart = $params['cart'];
+
+        // Cadeau d'une règle panier, ajouté ou retiré pendant la même requête :
+        // il ne reçoit jamais la fréquence et ne touche pas à celle du client
+        $postedProductId = Tools::getIsset('id_product') ? (int) Tools::getValue('id_product') : null;
+        if (!CartFrequencyTarget::isChosenProduct($idProduct, $postedProductId)) {
+            return;
+        }
 
         // Distinguer présence vs absence du champ ciklik_frequency dans le POST :
         //  - absent : modification de quantité depuis la page panier (pas d'accès au
