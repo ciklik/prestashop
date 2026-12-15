@@ -17,7 +17,10 @@ class CiklikAttributeGroup
     {
         $attributeGroup = new \AttributeGroup();
         $attributeGroup->group_type = 'radio';
-        $attributeGroup->position = \AttributeGroup::getHigherPosition() + 1;
+        // getHigherPosition est dépréciée depuis PrestaShop 9.2 au profit de getHighestPosition
+        $attributeGroup->position = (method_exists('AttributeGroup', 'getHighestPosition')
+            ? \AttributeGroup::getHighestPosition()
+            : \AttributeGroup::getHigherPosition()) + 1;
         $attributeGroupName = [
             \Configuration::get('PS_LANG_DEFAULT') => $name,
         ];
