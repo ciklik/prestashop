@@ -61,10 +61,7 @@ class CiklikValidationModuleFrontController extends ModuleFrontController
         // onglet ou subi une coupure après le paiement —, ou en cas de double soumission.
         // On ne recrée rien : on renvoie le client vers la confirmation de SA commande.
         if ($this->context->cart->orderExists()) {
-            $existingOrderId = (int) Db::getInstance()->getValue(
-                'SELECT id_order FROM ' . _DB_PREFIX_ . 'orders WHERE id_cart = ' . (int) $this->context->cart->id
-            );
-            $this->redirectToConfirmation($customer, $existingOrderId);
+            $this->redirectToConfirmation($customer, $this->getOrderIdByCart());
 
             return;
         }
@@ -113,17 +110,31 @@ class CiklikValidationModuleFrontController extends ModuleFrontController
         // Statut différencié pour les créations d'abonnement (jamais à la place de « en attente de paiement »)
         $orderValidationData->applyCreationState();
 
-        $this->module->validateOrder(
-            $orderValidationData->id_cart,
-            $orderValidationData->id_order_state,
-            $orderValidationData->amount_paid,
-            $orderValidationData->payment_method,
-            $orderValidationData->message,
-            $orderValidationData->extra_vars,
-            $orderValidationData->currency_special,
-            $orderValidationData->dont_touch_amount,
-            $orderValidationData->secure_key
-        );
+        try {
+            $this->module->validateOrder(
+                $orderValidationData->id_cart,
+                $orderValidationData->id_order_state,
+                $orderValidationData->amount_paid,
+                $orderValidationData->payment_method,
+                $orderValidationData->message,
+                $orderValidationData->extra_vars,
+                $orderValidationData->currency_special,
+                $orderValidationData->dont_touch_amount,
+                $orderValidationData->secure_key
+            );
+        } catch (Throwable $e) {
+            // Commande créée au même moment par l'appel de Ciklik (OrderGateway) : depuis PrestaShop 9.2.1, la
+            // seconde création attend la première puis échoue au lieu de doubler la commande. Le client est
+            // renvoyé vers la commande créée. Une erreur après la création de SA commande, ou sans commande,
+            // remonte comme avant.
+            if ($this->module->currentOrder || !$this->context->cart->orderExists()) {
+                throw $e;
+            }
+            PrestaShopLogger::addLog('Ciklik validation - commande déjà créée par Ciklik pour le panier ' . (int) $this->context->cart->id . ' : ' . $e->getMessage(), 1, null, 'Cart', (int) $this->context->cart->id, true);
+            $this->redirectToConfirmation($customer, $this->getOrderIdByCart());
+
+            return;
+        }
 
         if (Configuration::get(Ciklik::CONFIG_USE_FREQUENCY_MODE)) {
             // Lier les fréquences du panier à la commande
@@ -160,6 +171,17 @@ class CiklikValidationModuleFrontController extends ModuleFrontController
                 'key' => $customer->secure_key,
             ]
         ));
+    }
+
+    /**
+     * @return int Commande PrestaShop créée pour le panier courant
+     */
+    private function getOrderIdByCart()
+    {
+        return (int) Db::getInstance()->getValue(
+            'SELECT id_order FROM ' . _DB_PREFIX_ . 'orders WHERE id_cart = ' . (int) $this->context->cart->id,
+            false
+        );
     }
 
     private function redirectToCheckout()
