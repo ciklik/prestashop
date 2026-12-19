@@ -665,4 +665,5 @@ $_MODULE['<{ciklik}prestashop>subscription_ad78b5d54b07add131ee95239d281ab1'] = 
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_485115c849e2941a8608587cab909927'] = 'Puntos de recogida';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_867c94f90e36b8d919ec926e4489658c'] = 'Búsqueda de puntos de recogida Chronopost';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_e8e68fe1983996443e7087bf7238cd2e'] = 'Permite a los clientes y empleados buscar puntos de recogida Chronopost por dirección, con el contrato configurado en el módulo Chronopost (no disponible para cuentas de pequeñas empresas). Si está desactivada, solo se ofrecen los puntos de recogida ya utilizados por el cliente.';
+$_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_1bdd228669c9dd995eb664737e60786e'] = 'No tiene permiso para modificar esto.';
 $_MODULE['<{ciklik}prestashop>validation_17cd92240a66e1c44e3dd40fd4fe4d21'] = 'Su pago se está confirmando. No pague una segunda vez.';

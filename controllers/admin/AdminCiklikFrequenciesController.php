@@ -5,6 +5,7 @@
  * @license   https://opensource.org/license/afl-3-0-php/ Academic Free License (AFL 3.0)
  */
 
+use PrestaShop\Module\Ciklik\Helpers\AdminActionGuard;
 use PrestaShop\Module\Ciklik\Managers\CiklikCategoryFrequencyAssigner;
 use PrestaShop\Module\Ciklik\Managers\CiklikFrequency as CiklikFrequencyManager;
 
@@ -207,6 +208,24 @@ class AdminCiklikFrequenciesController extends ModuleAdminController
     }
 
     /**
+     * Seules passent les actions de l'écran, avec leur droit : formulaire
+     * d'ajout, puis enregistrement (ajout ou modification selon l'identifiant)
+     */
+    public function initProcess()
+    {
+        parent::initProcess();
+
+        $rights = [
+            'new' => 'add',
+            'save' => $this->id_object ? 'edit' : 'add',
+        ];
+        if (!AdminActionGuard::isAllowed($this->action, $rights, [$this, 'access'])) {
+            $this->action = null;
+            $this->errors[] = $this->l('You do not have permission to edit this.');
+        }
+    }
+
+    /**
      * Initialise la toolbar de la page
      * Le bouton "Ajouter" est défini ici (après parent) pour ne pas être écrasé
      * par le parent::initPageHeaderToolbar() qui peut réinitialiser les boutons
@@ -242,6 +261,12 @@ class AdminCiklikFrequenciesController extends ModuleAdminController
      */
     public function processAdd()
     {
+        if (!$this->access('add')) {
+            $this->errors[] = $this->l('You do not have permission to edit this.');
+
+            return false;
+        }
+
         if (!$this->validateFormData()) {
             return false;
         }
@@ -271,6 +296,12 @@ class AdminCiklikFrequenciesController extends ModuleAdminController
      */
     public function processUpdate()
     {
+        if (!$this->access('edit')) {
+            $this->errors[] = $this->l('You do not have permission to edit this.');
+
+            return false;
+        }
+
         $id_frequency = (int) Tools::getValue('id_frequency');
         if (!$id_frequency) {
             $this->errors[] = $this->l('Invalid frequency ID.');

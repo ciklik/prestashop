@@ -665,4 +665,5 @@ $_MODULE['<{ciklik}prestashop>subscription_ad78b5d54b07add131ee95239d281ab1'] = 
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_485115c849e2941a8608587cab909927'] = 'Abholpunkte';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_867c94f90e36b8d919ec926e4489658c'] = 'Suche nach Chronopost-Abholpunkten';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_e8e68fe1983996443e7087bf7238cd2e'] = 'Ermöglicht Kunden und Mitarbeitern, Chronopost-Abholpunkte nach Adresse zu suchen, mit dem im Chronopost-Modul eingerichteten Vertrag (nicht verfügbar für Small-Business-Konten). Wenn deaktiviert, werden nur die bereits vom Kunden genutzten Abholpunkte angeboten.';
+$_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_1bdd228669c9dd995eb664737e60786e'] = 'Sie haben keine Berechtigung, dies zu bearbeiten.';
 $_MODULE['<{ciklik}prestashop>validation_17cd92240a66e1c44e3dd40fd4fe4d21'] = 'Ihre Zahlung wird gerade bestätigt. Bitte zahlen Sie nicht ein zweites Mal.';
