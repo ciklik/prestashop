@@ -961,6 +961,57 @@ class ModuleFrontController
 }
 
 /**
+ * Stub ModuleAdminController pour les tests des contrôleurs du back-office
+ */
+class ModuleAdminController
+{
+    public $module;
+    public $bootstrap;
+    public $table;
+    public $className;
+    public $identifier;
+    public $lang;
+    public $list_no_link;
+    public $simple_header;
+    public $bulk_actions;
+    public $page_header_toolbar_title;
+    public $action;
+    public $id_object = 0;
+    public $errors = [];
+
+    /** @var array Droits de l'employé sur l'onglet (view, add, edit, delete) */
+    public $grantedRights = [];
+
+    /**
+     * @var string|null Action retenue par AdminController::initProcess, y compris
+     *                  celle que le cœur reprend du paramètre « action » sans contrôle de droit
+     */
+    public $coreAction;
+
+    /** @var int Appels à l'enregistrement des options du cœur */
+    public $updateOptionsCalls = 0;
+
+    public function __construct()
+    {
+    }
+
+    public function access($right)
+    {
+        return in_array($right, $this->grantedRights, true);
+    }
+
+    public function initProcess()
+    {
+        $this->action = $this->coreAction;
+    }
+
+    protected function processUpdateOptions()
+    {
+        ++$this->updateOptionsCalls;
+    }
+}
+
+/**
  * Stub Address pour les tests unitaires : client propriétaire lu dans $customers
  */
 class Address

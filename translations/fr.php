@@ -535,6 +535,7 @@ $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_022bdd39bf561be0dc3
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_485115c849e2941a8608587cab909927'] = 'Points relais';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_867c94f90e36b8d919ec926e4489658c'] = 'Recherche de points relais Chronopost';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_e8e68fe1983996443e7087bf7238cd2e'] = 'Permet aux clients et aux employés de rechercher des points relais Chronopost par adresse, avec le contrat configuré dans le module Chronopost (sauf comptes Petits pros). Désactivée, seuls les points relais déjà utilisés par le client sont proposés.';
+$_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_1bdd228669c9dd995eb664737e60786e'] = 'Vous n\'avez pas le droit de modifier cet élément.';
 $_MODULE['<{ciklik}prestashop>subscription_06cfb1bfe72c309133b48b8cee4add84'] = 'Quantité invalide.';
 $_MODULE['<{ciklik}prestashop>subscription_3346fbfa40d156bbadfe883d6da52d39'] = 'La liste des points relais a expiré. Veuillez choisir de nouveau votre point relais.';
 $_MODULE['<{ciklik}prestashop>subscription_daa25f892d9e00b7f42dd96f6dffe725'] = 'Ce produit ne fait pas partie de votre abonnement.';

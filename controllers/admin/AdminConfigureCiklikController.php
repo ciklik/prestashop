@@ -8,6 +8,7 @@
 use PrestaShop\Module\Ciklik\Addons\Account;
 use PrestaShop\Module\Ciklik\Api\Shop;
 use PrestaShop\Module\Ciklik\Data\ShopData;
+use PrestaShop\Module\Ciklik\Helpers\AdminActionGuard;
 use PrestaShop\Module\Ciklik\Helpers\ModuleConfigDeclaration;
 use PrestaShop\Module\Ciklik\Install\Installer;
 use PrestaShop\Module\Ciklik\Install\WebservicePermissions;
@@ -701,6 +702,35 @@ class AdminConfigureCiklikController extends ModuleAdminController
                 ],
             ],
         ];
+    }
+
+    /**
+     * Seul l'enregistrement des options passe, avec le droit de modification.
+     * Les actions héritées sur ps_configuration (ajout, modification,
+     * suppression de ligne) n'ont aucun usage sur cet écran.
+     */
+    public function initProcess()
+    {
+        parent::initProcess();
+
+        if (!AdminActionGuard::isAllowed($this->action, ['update_options' => 'edit'], [$this, 'access'])) {
+            $this->action = null;
+            $this->errors[] = $this->l('You do not have permission to edit this.');
+        }
+    }
+
+    /**
+     * Enregistrement des options, appel à Ciklik compris, réservé au droit de modification
+     */
+    protected function processUpdateOptions()
+    {
+        if (!$this->access('edit')) {
+            $this->errors[] = $this->l('You do not have permission to edit this.');
+
+            return;
+        }
+
+        parent::processUpdateOptions();
     }
 
     protected function updateOptionCiklikProductNameSuffixes($values)

@@ -665,4 +665,5 @@ $_MODULE['<{ciklik}prestashop>subscription_ad78b5d54b07add131ee95239d281ab1'] = 
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_485115c849e2941a8608587cab909927'] = 'Pickup points';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_867c94f90e36b8d919ec926e4489658c'] = 'Chronopost pickup point search';
 $_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_e8e68fe1983996443e7087bf7238cd2e'] = 'Lets customers and employees search Chronopost pickup points by address, with the contract set up in the Chronopost module (not available for small business accounts). When disabled, only pickup points already used by the customer are offered.';
+$_MODULE['<{ciklik}prestashop>adminconfigureciklikcontroller_1bdd228669c9dd995eb664737e60786e'] = 'You do not have permission to edit this.';
 $_MODULE['<{ciklik}prestashop>validation_17cd92240a66e1c44e3dd40fd4fe4d21'] = 'Your payment is being confirmed. Please do not pay a second time.';
